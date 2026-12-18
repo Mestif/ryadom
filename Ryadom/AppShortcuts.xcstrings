@@ -1,0 +1,22 @@
+{
+  "sourceLanguage": "ru",
+  "strings": {
+    "Расход в ${applicationName}": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add an expense in ${applicationName}"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir un gasto en ${applicationName}"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

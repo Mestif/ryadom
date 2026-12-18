@@ -1,65 +1,67 @@
-# Рядом
+# Ryadom
 
-Семейное приложение для iPhone: общий бюджет, напоминания и списки покупок в одном месте. Семья ведёт один журнал через папку в iCloud Drive, без своего сервера и без регистрации.
+**English** | [Русский](README.ru.md)
 
-![Четыре раздела приложения в светлой и вечерней теме](docs/screenshots/overview.png)
+A family app for iPhone that brings shared budgeting, reminders, and shopping lists together. Family members share a single journal through an iCloud Drive folder, with no custom server or sign-up required.
 
-*Разделы «Сегодня», «Финансы», «Напоминания» и «Списки». Сверху тема «Тёплая», снизу «Вечер». Данные на снимках вымышленные.*
+![Four app sections in the light and evening themes](docs/screenshots/overview.png)
 
-## Что умеет
+*Today, Finance, Reminders, and Lists. The Warm theme is shown above and Evening below. All screenshot data is fictional.*
 
-- **Бюджет на месяц.** Остаток, потраченное, доходы и баланс на одной карточке. Расходы по категориям, отчёты за год и сравнение с прошлым месяцем.
-- **Быстрый расход.** Сумма, категория, дата и комментарий за пару касаний. Свои категории с иконкой и цветом.
-- **Несколько валют.** Расход записывается в валюте покупки и пересчитывается по курсу на дату: Нацбанк Беларуси, недостающие валюты из Frankfurter.
-- **Импорт выписок.** CSV в разных кодировках и с разными разделителями и PDF с текстом. Столбцы угадываются по заголовкам, повторный импорт не создаёт дублей.
-- **Семейные напоминания.** Ответственный, локальные уведомления и отметка, кто выполнил.
-- **Списки покупок.** Отметки, заметки и Live Activity на экране блокировки.
-- **Виджеты.** Бюджет, напоминания и список покупок на домашнем экране. Быстрые действия через App Intents.
-- **Синхронизация без сервера.** Журнал лежит в общей папке iCloud Drive. Изменения объединяются по записям: у каждой записи своё время правки, удалённое не воскресает, конфликтные версии файла iCloud тоже сливаются.
-- **Оформление.** Два стиля карточек и несколько тем, включая тёмную «Вечер». Интерфейс на русском, английском и испанском.
-- **Приватность.** Суммы можно скрыть, приложение можно закрыть Face ID.
+## Features
 
-## Стек
+- **Monthly budget.** Remaining budget, spending, income, and balance on one card. Spending by category, annual reports, and comparisons with the previous month.
+- **Quick expense entry.** Add an amount, category, date, and note in a few taps. Create custom categories with an icon and color.
+- **Multiple currencies.** Record expenses in the purchase currency and convert them using the exchange rate for that date. Rates come from the National Bank of Belarus, with Frankfurter covering missing currencies.
+- **Statement import.** Import CSV files with different encodings and delimiters, and PDFs containing text. Columns are detected from their headers; importing the same statement again does not create duplicates.
+- **Family reminders.** Assign a person, receive local notifications, and see who completed a task.
+- **Shopping lists.** Check off items, add notes, and use a Live Activity on the Lock Screen.
+- **Widgets.** View the budget, reminders, and shopping lists on the Home Screen, with quick actions through App Intents.
+- **Serverless sync.** The journal lives in a shared iCloud Drive folder. Changes merge per record using modification timestamps; deletions are preserved, and conflicting iCloud file versions are merged too.
+- **Appearance.** Two card styles and several themes, including the dark Evening theme. The interface supports Russian, English, and Spanish.
+- **Privacy.** Hide amounts and lock the app with Face ID.
 
-Swift и SwiftUI, iOS 17+. Observation, Swift Charts, WidgetKit, ActivityKit, App Intents, PDFKit, UserNotifications, LocalAuthentication. Сторонних зависимостей нет.
+## Tech stack
 
-Около 20 тысяч строк кода приложения и 12 тысяч строк тестов: около 420 модульных и UI-тестов на Swift Testing и XCTest.
+Swift and SwiftUI, iOS 17+. Observation, Swift Charts, WidgetKit, ActivityKit, App Intents, PDFKit, UserNotifications, and LocalAuthentication. No third-party dependencies.
 
-## Структура
+Approximately 20,000 lines of app code and 12,000 lines of tests, with around 420 unit and UI tests using Swift Testing and XCTest.
 
-| Папка | Что внутри |
+## Project structure
+
+| Directory | Contents |
 |---|---|
-| `Ryadom/` | Приложение: экраны, хранилище журнала (`FamilyStore`), синхронизация через папку (`FolderSync`, `JournalMerge`), импорт выписок, курсы валют |
-| `RyadomShoppingWidget/` | Виджеты бюджета, напоминаний и списков |
-| `ShoppingActivityShared/` | Общий код приложения и виджетов: Live Activity, снимки для виджетов, скрытие сумм |
-| `RyadomTests/`, `RyadomUITests/` | Модульные и UI-тесты |
-| `promo/` | Промо-ролик на Remotion, собранный из записей экрана симулятора (см. `promo/README.md`) |
+| `Ryadom/` | App screens, journal storage (`FamilyStore`), folder sync (`FolderSync`, `JournalMerge`), statement import, and exchange rates |
+| `RyadomShoppingWidget/` | Budget, reminder, and shopping list widgets |
+| `ShoppingActivityShared/` | Shared app and widget code: Live Activity, widget snapshots, and amount visibility |
+| `RyadomTests/`, `RyadomUITests/` | Unit and UI tests |
+| `promo/` | Remotion promo video built from simulator recordings (see [`promo/README.md`](promo/README.md)) |
 
-## Запуск
+## Getting started
 
-Нужен Xcode 26 или новее.
+Requires Xcode 26 or later.
 
-**В симуляторе.** Откройте `Ryadom.xcodeproj`, выберите схему `Ryadom` и любой iPhone-симулятор, нажмите **Run**. Подпись для симулятора не нужна. Новый журнал пустой. Чтобы увидеть приложение с данными, как на снимках, добавьте в **Edit Scheme → Run → Arguments**:
+**In the simulator.** Open `Ryadom.xcodeproj`, select the `Ryadom` scheme and an iPhone simulator, then press **Run**. Simulator builds do not require signing. A new journal starts empty. To populate it with the demo data shown in the screenshots, add these launch arguments under **Edit Scheme → Run → Arguments**:
 
-```
+```text
 -ryadom-ui-testing -ryadom-demo
 ```
 
-**На своём iPhone.** В **Signing & Capabilities** выберите свою команду и замените префикс `com.mestif.ryadom` у bundle identifier приложения и виджета, а также App Group `group.com.mestif.ryadom` (в `Ryadom.xcodeproj/QuickJournal.entitlements` и в коде `ShoppingActivityShared`) на свои. Для семейного доступа на устройстве должен быть включён iCloud Drive.
+**On your iPhone.** In **Signing & Capabilities**, select your own development team. Replace the `com.mestif.ryadom` prefix in the app and widget bundle identifiers, and replace the `group.com.mestif.ryadom` App Group in `Ryadom.xcodeproj/QuickJournal.entitlements` and the `ShoppingActivityShared` code with your own identifiers. Enable iCloud Drive on the device to use family sharing.
 
-## Тесты
+## Tests
 
 ```sh
 xcodebuild test -project Ryadom.xcodeproj -scheme Ryadom \
-  -destination 'platform=iOS Simulator,name=<имя вашего симулятора>'
+  -destination 'platform=iOS Simulator,name=<your simulator name>'
 ```
 
-Модульные тесты проверяют слияние журнала и обмен через папку, хранение, разбор сумм и дат, пересчёт курсов, категории и импорт выписок. UI-тесты проходят основные сценарии во всех стилях оформления. В режиме тестов (`-ryadom-ui-testing`) приложение работает на временном журнале и не подключается к семейной папке.
+Unit tests cover journal merging, folder exchange, storage, amount and date parsing, currency conversion, categories, and statement import. UI tests exercise the main flows across all appearance styles. In testing mode (`-ryadom-ui-testing`), the app uses a temporary journal and does not connect to the family folder.
 
-## Источники визуальных идей
+## Visual references
 
-Подача карточки бюджета опирается на [Runway](https://winners.webbyawards.com/2024/websites-and-mobile-sites/general-desktop-mobile-sites/financial-servicesbanking/275371/runway), переход от цветовой разбивки к категориям — на [Searching for Birds](https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/best-data-visualization/384216/searching-for-birds), холодные темы — на [WWF Blue Corridors](https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/best-data-visualization/364937/wwf--blue-corridors).
+The budget card presentation draws on [Runway](https://winners.webbyawards.com/2024/websites-and-mobile-sites/general-desktop-mobile-sites/financial-servicesbanking/275371/runway), the transition from a color breakdown to categories on [Searching for Birds](https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/best-data-visualization/384216/searching-for-birds), and the cool-toned themes on [WWF Blue Corridors](https://winners.webbyawards.com/2026/websites-and-mobile-sites/features-design/best-data-visualization/364937/wwf--blue-corridors).
 
-## Лицензия
+## License
 
 [MIT](LICENSE)
